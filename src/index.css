@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ──────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    /* ── Backgrounds — deep navy stack (dark mode default) ── */
+    --bg:            221 39%  6%;   /* #080E1C  app shell      */
+    --surface:       221 35%  9%;   /* #0D1424  elevated panel */
+    --panel:         221 32% 11%;   /* #111A2E  sidebar/panel  */
+    --card:          221 28% 14%;   /* #172030  cards          */
+    --hover:         221 28% 17%;   /* #1C2840  hover state    */
+    --border:        221 24% 20%;   /* #222F46  borders        */
+    --border-subtle: 221 24% 16%;   /* #1A2438  subtle borders */
+
+    /* ── Text ── */
+    --text:   215 30% 92%;   /* #D9E8FA  primary   */
+    --text-2: 215 18% 65%;   /* #8BA3C4  secondary */
+    --text-3: 215 15% 42%;   /* #546478  tertiary  */
+
+    /* ── Accent — electric blue ── */
+    --primary:        214 92% 57%;        /* #2F88F8 */
+    --primary-hover:  214 92% 64%;        /* #52A0FA */
+    --primary-subtle: 214 92% 57% / 0.12;
+    --primary-glow:   214 92% 57% / 0.25;
+    --primary-fg:     215 100% 97%;       /* near-white text on primary bg */
+
+    /* ── Semantic colors ── */
+    --success: 152 69% 42%;   /* #20B265 */
+    --warning:  39 95% 52%;   /* #F5A623 */
+    --danger:    0 84% 60%;   /* #F44336 */
+    --info:    199 89% 52%;   /* #17B8F0 */
+
+    /* ── Tool accent palette (dark mode — sombre pour texte blanc ≥4.5:1) ── */
+    --tool-merge:     142 62% 38%;
+    --tool-split:     217 78% 44%;
+    --tool-extract:    32 82% 36%;
+    --tool-delete:      0 72% 48%;
+    --tool-rotate:    270 65% 50%;
+    --tool-img2pdf:   330 66% 48%;
+    --tool-pdf2img:   188 80% 34%;
+    --tool-compress:   22 84% 44%;
+    --tool-rename:    160 64% 35%;
+    --tool-signature: 239 68% 52%;
+    --tool-metadata:  263 66% 50%;
+    --tool-clearmeta: 215 16% 42%;
+
+    /* ── Nouveaux outils (dark mode) ── */
+    --tool-unlock:     48  82% 44%;   /* amber/gold    */
+    --tool-protect:     0  72% 48%;   /* red           */
+    --tool-watermark: 280  62% 52%;   /* violet        */
+    --tool-pagenums:  200  78% 40%;   /* teal          */
+    --tool-flatten:   170  60% 36%;   /* emerald       */
+    --tool-repair:     28  80% 44%;   /* orange        */
+    --tool-pdf2office:196  76% 38%;   /* cyan-teal     */
+    --tool-office2pdf:142  58% 36%;   /* green         */
+    --tool-html2pdf:  240  64% 52%;   /* indigo        */
+    --tool-compare:    92  60% 38%;   /* lime-green    */
+    --tool-redact:      0  60% 36%;   /* dark red      */
+    --tool-fillform:  312  60% 44%;   /* pink/magenta  */
+
+    /* ── File type badge palette (dark mode) ── */
+    --type-pdf:  0 84% 62%;
+    --type-img:  214 90% 62%;
+    --type-png:  160 72% 42%;
+    --type-bmp:   39 92% 54%;
+    --type-tiff: 270 70% 62%;
+    --type-gif:  199 88% 54%;
+
+    /* ── Dimensions ── */
+    --radius-sm: 4px;
+    --radius:    8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+
+    /* ── Shadows ── */
+    --shadow-sm: 0 1px 3px hsl(221 39% 3% / 0.6);
+    --shadow-md: 0 4px 16px hsl(221 39% 3% / 0.6);
+    --shadow-lg: 0 8px 32px hsl(221 39% 3% / 0.7);
+
+    /* ── Tauri compatibility aliases ── */
+    --background:       var(--bg);
+    --foreground:       var(--text);
+    --muted-foreground: var(--text-2);
+    --secondary:        var(--card);
+    --border-color:     var(--border);
+  }
+}
+
+/* ─── Light theme overrides ──────────────────────────────────────────────────── */
+[data-theme="light"] {
+  /* ── Backgrounds — warm neutral stack (hue 220, unified) ── */
+  --bg:            220 22% 97%;   /* #F4F7FC  ultra-light blue-gray  */
+  --surface:         0  0% 100%;   /* #FFFFFF   pure white            */
+  --panel:          220 18% 94%;   /* #EDF0F7   side panels           */
+  --card:           220 14% 90%;   /* #E4E8F2   cards                 */
+  --hover:          220 18% 85%;   /* #D6DCF0   hover state           */
+  --border:         220 16% 72%;   /* #B2BAD0   clearly visible border*/
+  --border-subtle:  220 12% 84%;   /* #D1D7E7   subtle divider        */
+
+  /* ── Text — high-contrast navy stack ── */
+  --text:   220 36% 12%;   /* #131C36  near-black        contrast 15:1 ✓ */
+  --text-2: 220 22% 36%;   /* #475070  medium slate      contrast  7:1 ✓ */
+  --text-3: 220 16% 48%;   /* #6B748F  tertiary          contrast  5:1 ✓ */
+
+  /* ── Accent — darker blue for contrast on white (≥4.5:1) ── */
+  --primary:        214 80% 43%;   /* #1470CC  contrast 5.5:1 ✓ */
+  --primary-hover:  214 80% 36%;   /* #115DAD  darker hover      */
+  --primary-fg:       0  0% 100%;  /* white text on primary bg   */
+
+  /* ── Semantic — darkened for ≥4.5:1 contrast on white ── */
+  --success: 152 58% 28%;   /* #197647  contrast ~7:1 ✓ */
+  --warning:  28 85% 36%;   /* #A85B0A  contrast ~6:1 ✓ */
+  --danger:    0 72% 40%;   /* #C0200C  contrast ~6:1 ✓ */
+  --info:    205 80% 37%;   /* #126FA3  contrast ~5.5:1 ✓ */
+
+  /* ── Tool accent palette (light mode — darkened for ≥4.5:1 on white) ── */
+  --tool-merge:     142 58% 30%;
+  --tool-split:     217 72% 38%;
+  --tool-extract:    28 82% 33%;
+  --tool-delete:      0 72% 40%;
+  --tool-rotate:    270 58% 42%;
+  --tool-img2pdf:   330 62% 40%;
+  --tool-pdf2img:   188 78% 28%;
+  --tool-compress:   22 82% 37%;
+  --tool-rename:    160 60% 28%;
+  --tool-signature: 239 62% 46%;
+  --tool-metadata:  263 62% 44%;
+  --tool-clearmeta: 215 18% 36%;
+
+  /* ── Nouveaux outils (light mode — darkened for contrast) ── */
+  --tool-unlock:     48  80% 34%;
+  --tool-protect:     0  68% 38%;
+  --tool-watermark: 280  58% 42%;
+  --tool-pagenums:  200  72% 32%;
+  --tool-flatten:   170  56% 28%;
+  --tool-repair:     28  78% 36%;
+  --tool-pdf2office:196  72% 30%;
+  --tool-office2pdf:142  54% 28%;
+  --tool-html2pdf:  240  60% 42%;
+  --tool-compare:    92  56% 30%;
+  --tool-redact:      0  56% 28%;
+  --tool-fillform:  312  56% 36%;
+
+  /* ── File type badge palette (light mode — darkened) ── */
+  --type-pdf:  0 72% 38%;
+  --type-img:  214 75% 36%;
+  --type-png:  160 58% 26%;
+  --type-bmp:   32 80% 32%;
+  --type-tiff: 270 58% 40%;
+  --type-gif:  199 74% 28%;
+
+  /* ── Shadows — soft, no harsh blue ── */
+  --shadow-sm: 0 1px 4px hsl(220 20% 50% / 0.14);
+  --shadow-md: 0 4px 16px hsl(220 20% 50% / 0.11);
+  --shadow-lg: 0 8px 32px hsl(220 20% 50% / 0.15);
+}
+
+/* ─── Reset & Base ───────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background:             hsl(var(--bg));
+    color:                  hsl(var(--text));
+    font-family:            'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size:              15px;
+    line-height:            1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar       { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background:    hsl(var(--border));
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--text-3)); }
+}
+
+/* ─── Utility classes ────────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Surfaces */
+  .bg-app        { background-color: hsl(var(--bg)); }
+  .bg-surface    { background-color: hsl(var(--surface)); }
+  .bg-panel      { background-color: hsl(var(--panel)); }
+  .bg-card       { background-color: hsl(var(--card)); }
+  .bg-hover      { background-color: hsl(var(--hover)); }
+
+  /* Borders */
+  .border-default { border-color: hsl(var(--border)); }
+  .border-subtle  { border-color: hsl(var(--border-subtle)); }
+
+  /* Text */
+  .text-1  { color: hsl(var(--text)); }
+  .text-2  { color: hsl(var(--text-2)); }
+  .text-3  { color: hsl(var(--text-3)); }
+
+  /* Primary */
+  .text-primary      { color: hsl(var(--primary)); }
+  .bg-primary        { background-color: hsl(var(--primary)); }
+  .bg-primary-subtle { background-color: hsl(var(--primary-subtle)); }
+
+  /* Semantic */
+  .text-success { color: hsl(var(--success)); }
+  .text-warning { color: hsl(var(--warning)); }
+  .text-danger  { color: hsl(var(--danger)); }
+
+  /* Panels */
+  .border-panel { border-color: hsl(var(--border-subtle)); }
+
+  /* Glass effect */
+  .glass {
+    background:      hsl(var(--card) / 0.75);
+    backdrop-filter: blur(12px);
+    border:          1px solid hsl(var(--border) / 0.6);
+  }
+
+  /* Glow */
+  .glow-primary { box-shadow: 0 0 20px hsl(var(--primary-glow)); }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(214 92% 72%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Focus ring */
+  .focus-ring:focus-within {
+    outline:    none;
+    box-shadow: 0 0 0 2px hsl(var(--primary) / 0.5);
+  }
+
+  /* Drag over state */
+  .drag-active {
+    border-color: hsl(var(--primary)) !important;
+    background:   hsl(var(--primary-subtle)) !important;
+  }
+}
+
+/* ─── Component styles ───────────────────────────────────────────────────────── */
+@layer components {
+  /* Input base */
+  .input {
+    width:         100%;
+    padding:       6px 10px;
+    background:    hsl(var(--surface));
+    border:        1px solid hsl(var(--border));
+    border-radius: var(--radius-sm);
+    color:         hsl(var(--text));
+    font-size:     12px;
+    outline:       none;
+    transition:    border-color 120ms ease, box-shadow 120ms ease;
+  }
+  .input::placeholder { color: hsl(var(--text-3)); }
+  .input:focus {
+    border-color: hsl(var(--primary));
+    box-shadow:   0 0 0 3px hsl(var(--primary) / 0.15);
+  }
+
+  /* Button base */
+  .btn {
+    display:         inline-flex;
+    align-items:     center;
+    justify-content: center;
+    gap:             6px;
+    padding:         6px 14px;
+    border-radius:   var(--radius-sm);
+    font-size:       12px;
+    font-weight:     500;
+    cursor:          pointer;
+    border:          none;
+    transition:      all 120ms ease;
+    white-space:     nowrap;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-primary {
+    background: hsl(var(--primary));
+    color:      hsl(var(--primary-fg));
+  }
+  .btn-primary:hover:not(:disabled) { background: hsl(var(--primary-hover)); }
+
+  .btn-ghost {
+    background: transparent;
+    color:      hsl(var(--text-2));
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: hsl(var(--hover));
+    color:      hsl(var(--text));
+  }
+
+  .btn-danger {
+    background: hsl(var(--danger) / 0.12);
+    color:      hsl(var(--danger));
+  }
+  .btn-danger:hover:not(:disabled) { background: hsl(var(--danger) / 0.22); }
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────────────── */
+@keyframes fadeIn    { from { opacity: 0; }              to { opacity: 1; }                        }
+@keyframes slideUp   { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shimmer   { from { background-position: -200% 0; }           to { background-position: 200% 0; }         }
+@keyframes spin      { to   { transform: rotate(360deg); }                                         }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; }                             }
+@keyframes indeterminate {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
+.animate-fade-in       { animation: fadeIn   200ms ease forwards; }
+.animate-slide-up      { animation: slideUp  200ms ease forwards; }
+.animate-spin-slow     { animation: spin       1s linear infinite; }
+.animate-pulse-dot     { animation: pulse-dot 1.5s ease-in-out infinite; }
+.animate-indeterminate { animation: indeterminate 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg,
+    hsl(var(--card))  0%,
+    hsl(var(--hover)) 50%,
+    hsl(var(--card))  100%
+  );
+  background-size: 200% 100%;
+  animation:       shimmer 1.6s ease-in-out infinite;
+  border-radius:   var(--radius-sm);
+}
